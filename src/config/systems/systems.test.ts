@@ -9,6 +9,7 @@ describe('star systems', () => {
   it('rejects unknown and inherited ids', async () => {
     for (const id of ['sol', 'nope', 'constructor', '__proto__']) expect(isExoSystem(id)).toBe(false)
     await expect(loadSystem('nope')).rejects.toThrow()
+    for (const id of ['constructor', '__proto__', 'toString']) await expect(loadSystem(id)).rejects.toThrow('unknown star system')
   })
 
   it('every system is well formed', async () => {
